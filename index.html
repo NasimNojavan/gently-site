@@ -490,7 +490,7 @@ $("#tf").addEventListener("submit",async e=>{
   if(!res.ok){$("#t-err").textContent=(body&&body.error)||"Something went wrong, please try again.";return}
   const s=STATE[body.status]||STATE.new;
   $("#tsteps").innerHTML=STEPS.map((x,i)=>{
-    const cls=i<s.at?"on":i===s.at?(s.bad?"now":(body.status==="sent"?"on":"now")):"";
+    const cls=i<s.at?"on":i===s.at?"now":"";
     return `<li class="${cls}">${esc(x[0])}<small>${esc(i===s.at&&s.bad?(body.status==="failed"?"Couldn't deliver":"Not sent"):x[1])}</small></li>`}).join("");
   $("#tmsg").textContent=s.msg;
   $("#tmeta").textContent=body.order+" · "+body.topic+" via "+body.channel+" · placed "+fmt(body.created_at)+" · updated "+fmt(body.updated_at);
