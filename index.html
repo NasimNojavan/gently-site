@@ -276,11 +276,11 @@ const CFG={
   api:"https://qvnvwpdbztrehautqmpf.supabase.co/functions/v1/create-order", // order backend (Supabase)
   brand:"Gently",                     // brand name used in every note
   price:"3 USDT",
-  telegram:"gently_support",           // support Telegram username, no @
-  email:"hello@gently.example",        // support email
+  telegram:"askgently",                // support Telegram username, no @
+  email:"",                            // support email (leave empty to hide)
   wallets:[
-    {id:"trc20",name:"USDT · TRON (TRC20)",addr:"TXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",note:"Fee is usually around 1 USDT on TRON. Send exactly the price shown above."},
-    {id:"bep20",name:"USDT · BNB Smart Chain (BEP20)",addr:"0x0000000000000000000000000000000000000000",note:"Low network fee. Make sure your wallet is set to BNB Smart Chain."}
+    {id:"trc20",name:"USDT · TRON (TRC20)",addr:"TP15r1q1RD6Pi3KGNnU5zr7Q4vnZNuGyzA",note:"Fee is usually around 1 USDT on TRON. Send exactly the price shown above."},
+    {id:"bep20",name:"USDT · BNB Smart Chain (BEP20)",addr:"0x2Fa513267646854d335aE23d981F60a068e73f26",note:"Low network fee. Make sure your wallet is set to BNB Smart Chain."}
   ]
 };
 
@@ -324,7 +324,8 @@ $("#topics").innerHTML=T.map(t=>`<button type="button" class="chip" data-t="${t.
 $("#tlist").innerHTML=T.map(t=>`<div><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p></div>`).join("");
 $("#net").innerHTML=CFG.wallets.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join("");
 $("#price-s").textContent="· "+CFG.price;
-$("#foot-contact").textContent="Support: @"+CFG.telegram+" · "+CFG.email;
+const contact="Support on Telegram: @"+CFG.telegram+(CFG.email?" · "+CFG.email:"");
+$("#foot-contact").textContent=contact;
 
 function wallet(){return CFG.wallets.find(w=>w.id===$("#net").value)||CFG.wallets[0]}
 const isPlaceholder=a=>/X{6,}|^0x0{40}$/.test(a);
@@ -407,7 +408,7 @@ $("#f").addEventListener("submit",async e=>{
   $("#copy-order").textContent=online?"Copy order details":"Copy order";
   $("#tg-link").href="https://t.me/"+encodeURIComponent(CFG.telegram);
   $("#tg-link").textContent=online?"Contact support":"Open our Telegram";
-  $("#contact-line").textContent="Telegram: @"+CFG.telegram+" · Email: "+CFG.email;
+  $("#contact-line").textContent="Telegram: @"+CFG.telegram+(CFG.email?" · Email: "+CFG.email:"");
   $("#done").classList.add("show");
   $("#done").scrollIntoView({behavior:"smooth"});$("#done").focus({preventScroll:true});
 });
