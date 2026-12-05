@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gently — kind anonymous notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, discreet, minimal — a love-letter mood for awkward truths
+   IDEA: a sheet of graph paper and an airmail envelope
+   PICTURE: the handwritten note in an airmail-striped letter, rewritten live
+   COLOUR and TYPE: white, black, letter-box red; DM Serif Display + Caveat handwriting + Figtree
+   LAYOUT: grid-paper page, black-outlined letter cards with hard shadows, one red dotted band */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f5f5f5);--mute:light-dark(#5c5c5c,#a8a8a8);
+--grid:light-dark(rgba(17,17,17,.075),rgba(255,255,255,.07));--paper:light-dark(#ffffff,#171717);
+--red:#e3262f;--onred:#ffffff;--shadow:light-dark(#111111,#e3262f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;
+background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hand{font-family:Caveat,cursive}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding:20px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{font-family:"DM Serif Display",serif;font-size:30px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo{line-height:1}.logo .dot{color:var(--red);font-weight:400}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.nav nav a{text-decoration:none;padding:10px 0;font-weight:500}
+.nav nav a:hover{color:var(--red)}
+</style>
+<header>
+  <div class="nav">
+    <a class="logo" href="#order" aria-label="Gently home">
+      <svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><rect x="2" y="2" width="36" height="26" rx="3" style="fill:var(--paper)" stroke="currentColor" stroke-width="2.5"/><path d="M3 4l17 12L37 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="16" r="6.5" fill="#e3262f"/><path d="M20 19.6c-2.2-1.6-3.4-2.7-3.4-4a1.7 1.7 0 0 1 3.4-.6 1.7 1.7 0 0 1 3.4.6c0 1.3-1.2 2.4-3.4 4z" fill="#fff"/></svg>
+      <span>Gently<b class="dot">.</b></span>
+    </a>
+    <nav><a href="#order">Send a note</a><a href="#how">How it works</a><a href="#topics-s">Topics</a><a href="#faq">FAQ</a></nav>
+  </div>
+</header>
+
+<style>
+.hero{padding-top:12px}
+.hero h1{font-size:clamp(34px,4.8vw,52px);max-width:15ch}
+.hero h1 em{color:var(--red)}
+.lede{font-size:17px;max-width:56ch;color:var(--mute);margin:14px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(22px,3.4vw,52px);margin-top:30px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.notecol{order:-1}}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:clamp(18px,2.4vw,30px);box-shadow:8px 8px 0 var(--shadow)}
+.step{border-bottom:2px dashed var(--grid);padding:2px 0 22px;margin-bottom:20px;border-bottom-color:light-dark(#d9d9d9,#333)}
+.step:last-of-type{border:0;margin:0;padding-bottom:0}
+.step h2{font-size:24px;margin-bottom:14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.step h2 .hand{font-size:22px;color:var(--red);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;font-weight:500;transition:transform .12s,background .12s}
+.chip:hover{transform:translateY(-1px)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:4px;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.err{font-size:13px;color:var(--red);margin:6px 0 0;font-weight:600}
+.wallet{display:grid;gap:10px;border:2px dashed var(--red);border-radius:4px;padding:14px;background-image:radial-gradient(rgba(227,38,47,.16) 1.4px,transparent 1.6px);background-size:14px 14px}
+.addr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.addr code{flex:1 1 220px;font-size:14px;overflow-wrap:anywhere;background:var(--paper);border:2px solid var(--ink);padding:8px 10px;border-radius:4px}
+.btn{border:2px solid var(--ink);border-radius:4px;min-height:46px;padding:12px 20px;font-weight:700;cursor:pointer;background:var(--paper);color:var(--ink);transition:transform .12s,box-shadow .12s}
+.btn.small{min-height:44px;padding:8px 14px;font-size:14px;background:var(--ink);color:var(--paper)}
+.btn.main{width:100%;background:var(--red);border-color:var(--red);color:var(--onred);font-size:17px;margin-top:20px;box-shadow:5px 5px 0 var(--ink)}
+.btn.main:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn.main:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.price{white-space:nowrap}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:14px}
+.check input{width:22px;min-height:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--red)}
+</style>
+<section class="hero band" id="order">
+  <div class="wrap">
+    <h1>Say the awkward thing, <em>kindly</em></h1>
+    <p class="lede">Bad breath, body odour, a noisy neighbour, or a compliment you're too shy to give. Pick a topic, tell us where to reach them, and we deliver a polite note without your name on it.</p>
+
+    <div class="grid">
+      <form class="card" id="f" novalidate>
+        <div class="step">
+          <h2>What's it about? <span class="hand">pick one</span></h2>
+          <div class="chips" id="topics" role="group" aria-label="Topic"></div>
+          <p class="err" id="e-topic"></p>
+          <p class="hint">Every note is written by us in advance: calm, kind and respectful. It never reveals who sent it.</p>
+        </div>
+
+        <div class="step">
+          <h2>Who gets it?</h2>
+          <div class="row">
+            <div>
+              <label for="gender">Their gender</label>
+              <select id="gender">
+                <option value="">Choose…</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="unspecified">Prefer not to say</option>
+              </select>
+              <p class="err" id="e-gender"></p>
+            </div>
+            <div>
+              <label for="channel">Send it by</label>
+              <select id="channel">
+                <option value="instagram">Instagram DM</option>
+                <option value="telegram">Telegram</option>
+                <option value="email">Email</option>
+              </select>
+            </div>
+          </div>
+          <label for="handle" id="handle-l">Their Instagram username</label>
+          <input id="handle" autocomplete="off" placeholder="@username">
+          <p class="err" id="e-handle"></p>
+        </div>
+
+        <div class="step">
+          <h2>Pay with crypto <span class="hand price" id="price-s"></span></h2>
+          <div class="wallet">
+            <div>
+              <label for="net" style="margin-top:0">Network</label>
+              <select id="net"></select>
+            </div>
+            <div class="addr"><code id="addr"></code><button type="button" class="btn small" id="copy-addr">Copy</button></div>
+            <p class="hint" style="margin:0" id="net-note"></p>
+          </div>
+          <label for="tx">Transaction hash (TXID)</label>
+          <input id="tx" autocomplete="off" placeholder="Paste it from your wallet after paying">
+          <p class="err" id="e-tx"></p>
+          <label class="check"><input type="checkbox" id="ok"> <span>This note is meant kindly. I won't use Gently to tease, harass or scare anyone.</span></label>
+          <p class="err" id="e-ok"></p>
+          <button class="btn main" type="submit">Seal and send my order</button>
+        </div>
+      </form>
+
+      <style>
+      .notecol{position:sticky;top:20px}
+      .env{position:relative;padding:12px;border-radius:4px;transform:rotate(1.4deg);
+        background:repeating-linear-gradient(-45deg,var(--red) 0 16px,var(--paper) 16px 26px,var(--ink) 26px 42px,var(--paper) 42px 52px);
+        box-shadow:10px 10px 0 var(--shadow);border:2px solid var(--ink)}
+      .note{position:relative;background:var(--paper);color:var(--ink);padding:38px clamp(20px,3vw,34px) 24px;
+        background-image:repeating-linear-gradient(transparent 0 33px,light-dark(rgba(227,38,47,.22),rgba(227,38,47,.35)) 33px 34px);background-position:0 26px}
+      .note .to{font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;text-transform:none}
+      .note .to span:last-child{color:var(--red)}
+      .note p.msg{font-family:Caveat,cursive;font-size:clamp(23px,2.3vw,27px);line-height:34px;margin:14px 0 18px;white-space:pre-line;font-weight:500}
+      .note .sig{font-size:13px;color:var(--mute);border-top:2px dotted var(--ink);padding-top:12px;margin:0}
+      .stamp{position:absolute;right:16px;top:-26px;width:76px;height:86px;transform:rotate(6deg)}
+      .under{font-size:14px;color:var(--mute);margin:22px 4px 0;display:flex;gap:8px;align-items:center}
+      .under b{color:var(--red);font-size:20px}
+      </style>
+      <aside class="notecol" aria-live="polite">
+        <div class="env">
+          <div class="note">
+            <svg class="stamp" viewBox="0 0 76 86" aria-hidden="true">
+              <rect x="3" y="3" width="70" height="80" style="fill:var(--paper)" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3"/>
+              <rect x="11" y="11" width="54" height="64" fill="#e3262f"/>
+              <path d="M38 58c-8-6-13-10.5-13-16a6.5 6.5 0 0 1 13-2.6A6.5 6.5 0 0 1 51 42c0 5.5-5 10-13 16z" fill="#fff"/>
+              <text x="38" y="28" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="9" fill="#fff" letter-spacing="1">KINDLY</text>
+            </svg>
+            <div class="to"><span id="n-to">To: someone you know</span><span id="n-via">via Instagram</span></div>
+            <p class="msg" id="n-msg">Pick a topic and your note appears here, written for you.</p>
+            <p class="sig" id="n-sig">The sender's name is never shared, and the note doesn't say how they know you.</p>
+          </div>
+        </div>
+        <p class="under"><b aria-hidden="true">♥</b> This is the exact message we'll send. We write it, so it always stays polite.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+.done{display:none}
+.done.show{display:block}
+.receipt{max-width:760px;margin:0 auto;background:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:clamp(20px,3vw,34px);box-shadow:8px 8px 0 var(--red)}
+.receipt h2{font-size:clamp(28px,3vw,36px)}
+.receipt dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:18px 0;padding:14px 0;border-block:2px dashed light-dark(#d9d9d9,#333)}
+.receipt dt{color:var(--mute)}.receipt dd{margin:0;overflow-wrap:anywhere;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.acts .btn{text-decoration:none;display:inline-flex;align-items:center}
+.acts .btn.dark{background:var(--ink);color:var(--paper)}
+.acts .btn.redb{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:520px){.receipt dl{grid-template-columns:minmax(0,1fr)}.receipt dd{margin-bottom:6px}}
+</style>
+<section class="band done" id="done" tabindex="-1">
+  <div class="receipt">
+    <h2 id="done-h">Almost done: send us your order</h2>
+    <p id="done-p">Copy the order and send it to our support account. We check the payment on the blockchain, then deliver your note, usually within 24 hours.</p>
+    <dl id="sum"></dl>
+    <div class="acts">
+      <button class="btn dark" type="button" id="copy-order">Copy order</button>
+      <a class="btn redb" id="tg-link" href="#">Open our Telegram</a>
+      <button class="btn" type="button" id="again">Start a new note</button>
+    </div>
+    <p class="hint" id="contact-line"></p>
+  </div>
+</section>
+
+<style>
+.how h2,.topics h2,.faq h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:24px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{background:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:24px;box-shadow:6px 6px 0 var(--shadow)}
+.steps div:nth-child(2){transform:rotate(-1deg)}
+.steps .hand{font-size:30px;color:var(--red);font-weight:700;line-height:1}
+.steps h3{font-size:24px;margin:4px 0 8px}
+.steps p{margin:0;color:var(--mute)}
+</style>
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><span class="hand">first,</span><h3>You choose</h3><p>Pick the topic and tell us their Instagram, Telegram or email. You'll see the exact note before paying.</p></div>
+      <div><span class="hand">then,</span><h3>You pay in crypto</h3><p>Send the fee to our wallet and paste the transaction hash. No account and no card needed.</p></div>
+      <div><span class="hand">and finally,</span><h3>We deliver it</h3><p>Once the payment is confirmed, a person from our team sends the note. Your name never appears.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.topics{background-color:var(--red);color:#fff;background-image:radial-gradient(rgba(255,255,255,.28) 2.2px,transparent 2.6px);background-size:22px 22px;border-block:2px solid var(--ink)}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.tlist div{background:#fff;color:#111;border:2px solid #111;border-radius:4px;padding:18px;box-shadow:5px 5px 0 #111}
+.tlist h3{font-size:21px;margin-bottom:6px}
+.tlist p{margin:0;color:#555;font-size:15px}
+</style>
+<section class="band topics" id="topics-s">
+  <div class="wrap">
+    <h2>What people send</h2>
+    <div class="tlist" id="tlist"></div>
+  </div>
+</section>
+
+<style>
+.faq .wrap{max-width:860px;background:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:clamp(20px,3vw,36px)}
+.faq details{border-bottom:2px dashed light-dark(#d9d9d9,#333);padding:16px 0}
+.faq details:last-child{border:0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;min-height:28px}
+.faq summary::marker{color:var(--red)}
+.faq p{margin:10px 0 0;max-width:70ch;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:center;border-top:2px solid var(--ink);padding-top:22px;font-size:14px;color:var(--mute)}
+footer .hand{font-size:24px;color:var(--red)}
+</style>
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Will they know it was me?</summary><p>We never share your name, wallet or contact details with the recipient, and the note never says how you know them.</p></details>
+    <details><summary>Can I write my own message?</summary><p>No. Every note is written by us in advance and checked for tone. That keeps it kind, and it means nothing in the wording hints at who you are or how you know them.</p></details>
+    <details><summary>How many notes can one person receive?</summary><p>At most two notes per person on the same topic. That keeps Gently a kind nudge, not a pile-on.</p></details>
+    <details><summary>What if you can't deliver it?</summary><p>Some accounts don't accept messages from strangers. If we can't deliver, we'll tell you and refund to the address you paid from, minus the network fee.</p></details>
+    <details><summary>Which crypto do you accept?</summary><p>USDT on the TRON (TRC20) or BNB Smart Chain (BEP20) networks. Send the exact amount on the network you selected, or the payment can be lost.</p></details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap"><span class="hand">with love, Gently</span><span id="foot-contact"></span></div>
+</footer>
+
+<script>
+{
+/* ===== CONFIG: edit these before going live ===== */
+const CFG={
+  api:"https://qvnvwpdbztrehautqmpf.supabase.co/functions/v1/create-order", // order backend (Supabase)
+  brand:"Gently",                     // brand name used in every note
+  price:"3 USDT",
+  telegram:"gently_support",           // support Telegram username, no @
+  email:"hello@gently.example",        // support email
+  wallets:[
+    {id:"trc20",name:"USDT · TRON (TRC20)",addr:"TXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",note:"Fee is usually around 1 USDT on TRON. Send exactly the price shown above."},
+    {id:"bep20",name:"USDT · BNB Smart Chain (BEP20)",addr:"0x0000000000000000000000000000000000000000",note:"Low network fee. Make sure your wallet is set to BNB Smart Chain."}
+  ]
+};
+
+/* ===== Message library (written by Claude, fixed, no AI per order) =====
+   Every combination of topic + channel has one ready text (always calm and gentle): body below + the channel ending.
+   The wording never says how the sender knows the recipient (no "colleague", "neighbour", "friend"...).
+   Gender does not change the English text; it is kept on the order for the team. */
+const T=[
+ {id:"bo",name:"Body odour",blurb:"A friendly heads-up that's hard to say face to face.",
+  text:"Hi! Someone who cares about you asked us to pass on a kind heads-up.\n\nThey've noticed a bit of body odour lately and felt you'd want to know, the way they'd want to know too. It happens to everyone: stress, a change in diet, or clothes that need a stronger wash can all cause it.\n\nNo judgement at all, just a friendly note.",},
+ {id:"breath",name:"Bad breath",blurb:"The one nobody wants to mention, done gently.",
+  text:"Hi! Someone who cares about you asked us to share a small, friendly note.\n\nThey've noticed your breath can be a little strong sometimes. It's very common, and simple things like drinking more water, brushing your tongue, or a quick dental check-up often sort it out.\n\nThey just wanted you to know, kindly.",},
+ {id:"noise",name:"Noise",blurb:"Loud music, late nights and thin walls.",
+  text:"Hi! Someone asked us to send you a friendly note.\n\nSound often travels further than we think, especially in the evening. Music, calls or footsteps can carry through walls and floors without us noticing.\n\nKeeping things a little quieter, especially late at night, would be really appreciated. Thank you!",},
+ {id:"perfume",name:"Strong perfume",blurb:"Too much of a good thing, said nicely.",
+  text:"Hi! Someone asked us to share a small, friendly tip.\n\nYour fragrance is lovely, but it can be quite strong in shared spaces, and some people are sensitive to scents. A spray or two less would be perfect.\n\nJust a kind heads-up!",},
+ {id:"habit",name:"Everyday habits",blurb:"Loud calls, speakerphone, noisy snacking and the like.",
+  text:"Hi! Someone asked us to pass on a friendly note.\n\nSome everyday habits, like loud phone calls, using speakerphone, or noisy snacking, can be distracting to people nearby without us realising it.\n\nA little more quiet would make a big difference. Thank you!",},
+ {id:"smellgood",name:"You smell great",blurb:"A compliment they'll think about all day.",
+  text:"Hi! Someone noticed something nice about you and asked us to tell you.\n\nYou always smell really good. It's the kind of small thing people notice and appreciate, and they wanted you to know.\n\nHave a lovely day!",},
+ {id:"thanks",name:"Anonymous thank you",blurb:"Gratitude without the awkwardness.",
+  text:"Hi! Someone asked us to send you a simple thank you.\n\nSomething you did made a real difference to them, even if you never noticed. They wanted you to know you're appreciated.\n\nWarm wishes!",}
+];
+const ENDING={
+  dm:"\n\n— Sent anonymously via "+CFG.brand+". Reply STOP and we won't message you again.",
+  email:"\n\n—\nSent anonymously through "+CFG.brand+". We never share who sent a note, and we won't email you again unless someone sends a new one."
+};
+const SUBJECT="A kind, anonymous note for you";
+/* The one ready text for a form state */
+function finalMessage(topicId,channel){
+  const t=T.find(x=>x.id===topicId);if(!t)return "";
+  return (channel==="email"?"Subject: "+SUBJECT+"\n\n":"")+t.text+(channel==="email"?ENDING.email:ENDING.dm);
+}
+
+const $=s=>document.querySelector(s);
+const st={topic:null};
+const chanName={instagram:"Instagram",telegram:"Telegram",email:"email"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+$("#topics").innerHTML=T.map(t=>`<button type="button" class="chip" data-t="${t.id}" aria-pressed="false">${esc(t.name)}</button>`).join("");
+$("#tlist").innerHTML=T.map(t=>`<div><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p></div>`).join("");
+$("#net").innerHTML=CFG.wallets.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join("");
+$("#price-s").textContent="· "+CFG.price;
+$("#foot-contact").textContent="Support: @"+CFG.telegram+" · "+CFG.email;
+
+function wallet(){return CFG.wallets.find(w=>w.id===$("#net").value)||CFG.wallets[0]}
+const isPlaceholder=a=>/X{6,}|^0x0{40}$/.test(a);
+function showWallet(){
+  const w=wallet(),off=isPlaceholder(w.addr);
+  $("#addr").textContent=off?"Payments open soon":w.addr;
+  $("#net-note").textContent=off?"We're putting the finishing touches on payments. Please check back shortly.":w.note;
+  $("#copy-addr").disabled=off;$("#f .btn.main").disabled=off;
+}
+function handleOk(ch,v){
+  v=v.trim();
+  if(ch==="email")return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  return /^@?[A-Za-z0-9._]{3,32}$/.test(v);
+}
+function cleanHandle(ch,v){v=v.trim();return ch==="email"?v:"@"+v.replace(/^@/,"")}
+
+function render(){
+  const t=T.find(x=>x.id===st.topic), ch=$("#channel").value, h=$("#handle").value.trim();
+  $("#n-via").textContent="via "+chanName[ch];
+  $("#n-to").textContent="To: "+(h&&handleOk(ch,h)?cleanHandle(ch,h):"someone you know");
+  $("#n-msg").textContent=t?finalMessage(t.id,ch):"Pick a topic and your note appears here, written for you.";
+  $("#n-sig").textContent="The sender's name is never shared, and the note doesn't say how they know you.";
+}
+
+$("#topics").addEventListener("click",e=>{
+  const b=e.target.closest("[data-t]");if(!b)return;
+  st.topic=b.dataset.t;
+  document.querySelectorAll("#topics [data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  $("#e-topic").textContent="";render();
+});
+$("#channel").addEventListener("change",()=>{
+  const ch=$("#channel").value;
+  $("#handle-l").textContent=ch==="email"?"Their email address":"Their "+chanName[ch]+" username";
+  $("#handle").placeholder=ch==="email"?"name@example.com":"@username";
+  $("#handle").type=ch==="email"?"email":"text";
+  render();
+});
+$("#handle").addEventListener("input",render);
+$("#net").addEventListener("change",showWallet);
+
+async function copy(text,btn){
+  const old=btn.textContent;
+  try{await navigator.clipboard.writeText(text);btn.textContent="Copied"}
+  catch(_){btn.textContent="Select and copy manually"}
+  setTimeout(()=>btn.textContent=old,1800);
+}
+$("#copy-addr").addEventListener("click",e=>copy(wallet().addr,e.currentTarget));
+
+let orderText="";
+$("#f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const ch=$("#channel").value,h=$("#handle").value,tx=$("#tx").value.trim();
+  const errs={topic:!st.topic&&"Choose a topic.",gender:!$("#gender").value&&"Choose their gender.",
+    handle:!handleOk(ch,h)&&(ch==="email"?"Enter a valid email address.":"Enter a valid username (letters, numbers, dots, underscores)."),
+    tx:!/^(0x)?[A-Fa-f0-9]{64}$/.test(tx)&&"Paste the 64-character transaction hash from your wallet.",
+    ok:!$("#ok").checked&&"Please confirm the note is meant kindly."};
+  let first=null;
+  for(const k in errs){$("#e-"+k).textContent=errs[k]||"";if(errs[k]&&!first)first=k}
+  if(first){const el=first==="topic"?$("#topics .chip"):$("#"+first);el.focus();return}
+
+  const t=T.find(x=>x.id===st.topic),w=wallet();
+  const btn=e.submitter||$("#f .btn.main"),label=btn.textContent;
+  btn.disabled=true;btn.textContent="Sending…";
+  const payload={topic:t.id,tone:"gentle",gender:$("#gender").value,channel:ch,recipient:cleanHandle(ch,h),
+    network:w.id,txid:tx,message:finalMessage(t.id,ch)};
+  let res=null,body=null;
+  try{res=await fetch(CFG.api,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});body=await res.json()}
+  catch(_){res=null}
+  btn.disabled=false;btn.textContent=label;
+  if(res&&!res.ok){$("#e-tx").textContent=(body&&body.error)||"Something went wrong, please try again.";$("#tx").focus();return}
+  const online=!!(res&&res.ok&&body&&body.ok);
+  const id=online?body.order:"GN-"+Date.now().toString(36).toUpperCase().slice(-6);
+  const payTxt=!online?"Not checked yet":body.payment==="ok"?"Confirmed on the blockchain":body.payment==="notfound"?"Waiting for blockchain confirmation":"We'll check it by hand";
+  const rows=[["Order",id],["Topic",t.name],["Recipient",cleanHandle(ch,h)+" on "+chanName[ch]],
+    ["Gender",$("#gender").selectedOptions[0].textContent],["Paid",CFG.price+" · "+w.name],["Payment",payTxt],["TXID",tx]];
+  $("#sum").innerHTML=rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("");
+  orderText="Gently order\n"+rows.map(r=>r[0]+": "+r[1]).join("\n")+"\n\nMessage:\n"+finalMessage(t.id,ch);
+  $("#done-h").textContent=online?"Thank you, your order is in":"Almost done: send us your order";
+  $("#done-p").textContent=online?"We've received your order. Once the payment is confirmed, our team delivers your note, usually within 24 hours. Keep your order number in case you need support.":"We couldn't reach our server just now. Copy the order and send it to our support account, and we'll take it from there.";
+  $("#copy-order").textContent=online?"Copy order details":"Copy order";
+  $("#tg-link").href="https://t.me/"+encodeURIComponent(CFG.telegram);
+  $("#tg-link").textContent=online?"Contact support":"Open our Telegram";
+  $("#contact-line").textContent="Telegram: @"+CFG.telegram+" · Email: "+CFG.email;
+  $("#done").classList.add("show");
+  $("#done").scrollIntoView({behavior:"smooth"});$("#done").focus({preventScroll:true});
+});
+$("#copy-order").addEventListener("click",e=>copy(orderText,e.currentTarget));
+$("#again").addEventListener("click",()=>{
+  $("#f").reset();st.topic=null;
+  document.querySelectorAll("#topics [data-t]").forEach(x=>x.setAttribute("aria-pressed","false"));
+  $("#done").classList.remove("show");showWallet();render();
+  $("#order").scrollIntoView({behavior:"smooth"});
+});
+
+showWallet();render();
+}
+</script>
+</body>
+</html>
