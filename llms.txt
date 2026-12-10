@@ -1,0 +1,11 @@
+# Gently
+
+> Gently delivers short, polite, anonymous notes for awkward topics (body odour, bad breath, noise, strong perfume, everyday habits) and anonymous compliments or thank-yous. The sender picks a topic and the recipient's Instagram, Telegram or email; Gently's team sends a calm note written in advance. The sender's name is never shared and the note never says how they know the recipient. Payment is 3 USDT (TRC20 or BEP20).
+
+## Service
+- [Send a note](https://askgently.site/#order): choose a topic, see the exact note, pay in crypto
+- [How it works](https://askgently.site/#how)
+- [FAQ](https://askgently.site/#faq)
+
+## Guides
+- [How to tell a coworker they smell (without making it awkward)](https://askgently.site/blog/how-to-tell-a-coworker-they-smell/): three kind options (private talk with scripts, manager or HR, anonymous note) and what to avoid
